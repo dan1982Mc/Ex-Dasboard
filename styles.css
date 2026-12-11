@@ -315,3 +315,22 @@
 .savings-category-table td.num{text-align:right;font-variant-numeric:tabular-nums}
 .savings-category-table th .sort-header{font-size:11px}
 @media(max-width:760px){.savings-cycle-heading{align-items:stretch;flex-direction:column}.savings-cycle-heading>.inline-select,.savings-cycle-heading .inline-select select{width:100%;min-width:0}.savings-trend-heading{align-items:flex-start;flex-direction:column}.savings-chart-legend{gap:9px}}
+
+
+/* Savings trend standalone panel and hard-set SVG colours */
+.savings-trend-panel{margin-bottom:14px;min-width:0}
+.savings-trend-panel .savings-trend-heading{margin:0 0 8px;padding:0;border:0;align-items:flex-end}
+.savings-trend-panel .savings-trend-heading h2{font-size:17px}
+.savings-trend-panel .savings-chart{width:100%;overflow-x:auto;overflow-y:hidden;padding:7px 0 2px}
+.savings-trend-svg{display:block;width:100%;min-width:2050px;height:auto;max-height:none;overflow:visible}
+.savings-trend-svg .savings-trend-bar.current-year.positive{fill:#16845b!important}
+.savings-trend-svg .savings-trend-bar.previous-year.positive{fill:#9acfb2!important}
+.savings-trend-svg .savings-trend-bar.current-year.negative{fill:#bd3f45!important}
+.savings-trend-svg .savings-trend-bar.previous-year.negative{fill:#e6a0a3!important}
+.savings-trend-svg .savings-trend-placeholder{fill:#e5eaf0!important;stroke:#aeb8c6;stroke-dasharray:4 3}
+.savings-chart-legend .current-positive-key{background:#16845b}
+.savings-chart-legend .previous-positive-key{background:#9acfb2}
+.savings-chart-legend .current-negative-key{background:#bd3f45}
+.savings-chart-legend .previous-negative-key{background:#e6a0a3}
+.savings-chart-legend .missing-year-key{background:#e5eaf0;border:1px dashed #aeb8c6}
+@media(max-width:760px){.savings-trend-panel{padding:16px}.savings-trend-panel .savings-trend-heading{align-items:flex-start}}
