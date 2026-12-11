@@ -1327,8 +1327,9 @@ The chart plots one measure only:
   Potential savings = Recognised EUR income - Actual EUR spending.
 
 It shows up to the last 12 completed cycles with transaction-history start
-coverage. The in-progress cycle is excluded. Negative values mean that
-recognised spending exceeded recognised income in that cycle.
+coverage and all expected salary accounts detected in the round. The
+in-progress cycle is excluded. Negative values mean that recognised
+spending exceeded recognised income in that cycle.
 
 11.5 Actual financial position
 
@@ -1347,9 +1348,9 @@ Cash balance change:
   starts. The change is shown only when the opening and closing snapshots
   are available for the full selected EUR account scope.
 
-Snapshot dates are shown. A closing snapshot more than three days before
-the cycle end is flagged as stale. A stale snapshot may not reflect the
-cash position on the actual final day.
+Opening and closing snapshot dates are shown. An opening or closing
+snapshot more than three days before its relevant boundary is flagged as
+stale. A stale snapshot may not reflect the cash position at that boundary.
 
 Investment contributions:
   Sum of the recognised Investment metrics during the cycle. This is a
