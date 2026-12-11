@@ -315,7 +315,7 @@
             <div><div class="eyebrow">YEAR-ON-YEAR TREND</div><h2>Monthly potential savings</h2></div>
             <div class="savings-trend-meta">
               <strong id="savingsChartYears">—</strong>
-              <label class="savings-chart-toggle" for="savingsShowPreviousYear"><input id="savingsShowPreviousYear" type="checkbox" checked> Show previous year</label>
+              <label class="savings-chart-comparison" for="savingsChartComparisonYear">Compare with <select id="savingsChartComparisonYear"><option value="">None</option></select></label>
             </div>
           </div>
           <div class="savings-chart-legend">
@@ -327,6 +327,19 @@
           </div>
           <div id="savingsChart" class="savings-chart"><div class="empty-state">Import salary transactions to build the yearly comparison.</div></div>
           <p id="savingsTrendNote" class="muted small">Each month shows the current year, with an optional comparison to the same salary-cycle month in the previous year.</p>
+        </article>
+
+        <article class="panel savings-history-panel">
+          <div class="section-heading"><div><div class="eyebrow">ACTUAL FINANCIAL POSITION</div><h2>What was actually in the accounts?</h2></div></div>
+          <p class="muted small">These balance-based figures are separate from potential savings. They describe the recorded EUR cash position, not whether the difference was saved.</p>
+          <div class="kpi-grid savings-position-grid">
+            <article class="kpi-card"><span>Closing cash balance</span><strong id="savingsClosingCashKpi">—</strong><small>Combined tracked EUR balances at cycle end</small></article>
+            <article class="kpi-card"><span>Cash balance change</span><strong id="savingsCashChangeKpi">—</strong><small>Closing balance less opening balance</small></article>
+            <article class="kpi-card"><span>Investment contributions</span><strong id="savingsInvestmentsKpi">—</strong><small>Recognised investment transfers during the cycle</small></article>
+            <article class="kpi-card savings-reconciliation-card"><span>Potential savings not retained</span><strong id="savingsUnretainedKpi" class="savings-reconciliation-value">—</strong><small>Potential savings − cash balance change − investment contributions</small></article>
+          </div>
+          <p id="savingsReconciliationNote" class="muted small">A positive value means potential savings are not reflected in increased cash or investments; a negative value means cash and investments increased by more than potential savings.</p>
+          <p id="savingsPositionNote" class="muted small">Balance snapshots will be shown when available.</p>
         </article>
 
         <article class="panel savings-history-panel">
@@ -345,16 +358,7 @@
           </div>
         </article>
 
-        <article class="panel savings-history-panel">
-          <div class="section-heading"><div><div class="eyebrow">ACTUAL FINANCIAL POSITION</div><h2>What was actually in the accounts?</h2></div></div>
-          <p class="muted small">These balance-based figures are separate from potential savings. They describe the recorded EUR cash position, not whether the difference was saved.</p>
-          <div class="kpi-grid savings-position-grid">
-            <article class="kpi-card"><span>Closing cash balance</span><strong id="savingsClosingCashKpi">—</strong><small>Combined tracked EUR balances at cycle end</small></article>
-            <article class="kpi-card"><span>Cash balance change</span><strong id="savingsCashChangeKpi">—</strong><small>Closing balance less opening balance</small></article>
-            <article class="kpi-card"><span>Investment contributions</span><strong id="savingsInvestmentsKpi">—</strong><small>Recognised investment transfers during the cycle</small></article>
-          </div>
-          <p id="savingsPositionNote" class="muted small">Balance snapshots will be shown when available.</p>
-        </article>
+
 
         <div class="note-box" id="savingsCurrentCycleNote">The current salary cycle will be identified after salary deposits are imported.</div>
         <article class="panel savings-method-panel">
