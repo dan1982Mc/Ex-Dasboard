@@ -1317,19 +1317,33 @@ These are descriptive comparisons, not causal explanations. Classification
 quality and complete statement imports affect the reliability of the
 comparison.
 
+The page has an independent cycle selector for the headline completed-cycle
+summary and for the spending analysis. Each selector contains all detected
+completed cycles, starting with the earliest cycle available. The selectors
+can be changed independently. The category table can be sorted by category,
+current-cycle spending, previous-year spending or the difference.
+
 If no matching prior-year cycle is available, the current cycle's category
 amounts are shown without a year-on-year difference.
 
-11.4 Twelve-cycle trend
+11.4 Current-year / previous-year monthly trend
 
 The chart plots one measure only:
 
   Potential savings = Recognised EUR income - Actual EUR spending.
 
-It shows up to the last 12 completed cycles with transaction-history start
-coverage and all expected salary accounts detected in the round. The
-in-progress cycle is excluded. Negative values mean that recognised
-spending exceeded recognised income in that cycle.
+It shows twelve month positions for the latest available cycle-end year and
+pairs each month with the matching cycle-end month in the previous year.
+Missing or unreliable cycles have no bar; they are not treated as zero.
+Both columns display full euro amounts (rounded to whole euros for chart
+labels). Green bars indicate positive potential savings; red bars indicate
+negative potential savings. The darker shade is the latest available year
+and the lighter shade is the previous year. The in-progress cycle is excluded.
+
+The chart is placed directly below the four selected-cycle headline figures.
+It is not a rolling twelve-cycle graph: it compares January to December of
+the latest available year with the corresponding months of the previous
+year.
 
 11.5 Actual financial position
 
