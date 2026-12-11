@@ -1345,11 +1345,13 @@ red bars indicate negative potential savings. The darker shade is the
 current year and the lighter shade is the previous year. The in-progress
 cycle is excluded.
 
-The chart fits the available page width without horizontal scrolling.
-Compact euro labels are shown above bars for readability; hovering over a
-bar reveals the exact amount including cents. The chart is not a rolling
-twelve-cycle graph: it compares January to December of the current
-(latest available) year with the corresponding months of the previous year.
+The chart is drawn to the actual available width and does not use
+horizontal scrolling. Compact euro labels appear above bars when there is
+enough space; at narrower widths, labels are omitted to prevent overlap.
+Each bar retains the exact amount including cents in its accessible label
+and hover details. The chart is not a rolling twelve-cycle graph: it
+compares January to December of the current (latest available) year with
+the corresponding months of the previous year.
 
 11.5 Actual financial position
 
