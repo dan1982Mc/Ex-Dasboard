@@ -72,7 +72,7 @@
         <article class="panel spending-breakdown-panel">
           <div class="section-heading"><div><div class="eyebrow">ACTUAL SPENDING BREAKDOWN</div><h2>Where the money went</h2></div><span class="muted small">Cash paid in the selected period</span></div>
           <div id="spendingGroupBreakdown" class="spending-group-grid"><div class="empty-state">Import statements to see the spending split.</div></div>
-          <p class="muted small spending-breakdown-note">Normal household spending uses Regular + Fixed costs. Annual expenses are allocated across 12 months; project, incidental and limited recurring costs are excluded.</p>
+          <p class="muted small spending-breakdown-note">Normal household spending uses Regular + Fixed costs. Annual expenses are allocated across 12 months; project, incidental and limited recurring costs are excluded. Unclassified outgoing transfers appear separately in Actual spending only.</p>
         </article>
         <div class="content-grid">
           <article class="panel wide">
@@ -84,7 +84,7 @@
           <article class="panel">
             <div class="eyebrow">ATTENTION</div><h2>What needs review?</h2>
             <div class="review-summary">
-              <div><strong id="reviewCount">0</strong><span>Unclassified transfers</span></div>
+              <div><strong id="reviewCount">0</strong><span>Incoming needing review</span></div>
               <div><strong id="incidentalCount">0</strong><span>Incidental candidates</span></div>
               <div><strong id="pendingCount">0</strong><span>Pending / reverted rows</span></div>
             </div>
@@ -280,7 +280,7 @@
         <div class="filter-row">
           <label class="search-field">Search<input type="search" id="transactionSearch" placeholder="Merchant, description or project"></label>
           <label>Category<select id="transactionCategory"><option value="all">All categories</option><option value="__review">Needs review</option></select></label>
-          <label>Treatment<select id="transactionTreatment"><option value="all">All treatments</option><option value="expense">Expense</option><option value="income">Income</option><option value="refund">Refund</option><option value="internal">Internal transfer</option><option value="investment">Investment</option><option value="review">Needs review</option><option value="exclude">Excluded</option></select></label>
+          <label>Treatment<select id="transactionTreatment"><option value="all">All treatments</option><option value="expense">Expense</option><option value="provisional">Provisional expense</option><option value="income">Income</option><option value="refund">Refund</option><option value="internal">Internal transfer</option><option value="investment">Investment</option><option value="review">Needs review</option><option value="exclude">Excluded</option></select></label>
         </div>
         <div class="table-wrap">
           <div class="transaction-table-toolbar">
