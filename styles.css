@@ -287,3 +287,31 @@
 #savingsCurrentCycleNote{margin:12px 0}
 @media(max-width:900px){.savings-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.savings-explanation-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.savings-kpi-grid,.savings-position-grid,.savings-explanation-grid{grid-template-columns:1fr}.savings-latest-panel{padding:15px}.savings-explanation-card{padding:11px}}
+
+
+/* Savings cycle selectors and current/prior-year paired comparison */
+.savings-cycle-heading{align-items:center;gap:18px}
+.savings-cycle-heading>.inline-select{min-width:245px;flex-shrink:0}
+.savings-cycle-heading .inline-select select{width:100%;min-width:220px}
+.savings-trend-heading{display:flex;align-items:end;justify-content:space-between;gap:14px;margin:18px 0 8px;padding-top:15px;border-top:1px solid var(--line)}
+.savings-trend-heading h3{margin:2px 0 0;font-size:15px}
+.savings-trend-heading>strong{font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.savings-chart-legend{display:flex;align-items:center;flex-wrap:wrap;gap:13px;margin:8px 0 10px;color:var(--muted);font-size:10px}
+.savings-chart-legend span{display:inline-flex;align-items:center;gap:6px}
+.savings-chart-legend i{display:inline-block;width:11px;height:11px;border-radius:3px}
+.savings-chart-legend .current-year-key{background:#16845b}
+.savings-chart-legend .previous-year-key{background:#9acfb2}
+.savings-chart-legend b{font-size:10px;color:var(--ink)}
+.savings-trend-svg{display:block;width:100%;min-width:1800px;height:auto;max-height:none}
+.savings-trend-bar.current-year.positive{fill:#16845b}
+.savings-trend-bar.previous-year.positive{fill:#9acfb2}
+.savings-trend-bar.current-year.negative{fill:#bd3f45}
+.savings-trend-bar.previous-year.negative{fill:#e6a0a3}
+.savings-value-label{font-size:11px;fill:#344054;font-weight:700}
+.savings-month-label{font-size:12px;fill:#64748b;font-weight:700}
+.savings-axis-label{font-size:10px;fill:#64748b}
+.savings-category-table{min-width:780px}
+.savings-category-table th.num .sort-header{justify-content:flex-end;width:100%;text-align:right}
+.savings-category-table td.num{text-align:right;font-variant-numeric:tabular-nums}
+.savings-category-table th .sort-header{font-size:11px}
+@media(max-width:760px){.savings-cycle-heading{align-items:stretch;flex-direction:column}.savings-cycle-heading>.inline-select,.savings-cycle-heading .inline-select select{width:100%;min-width:0}.savings-trend-heading{align-items:flex-start;flex-direction:column}.savings-chart-legend{gap:9px}}
