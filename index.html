@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111827">
   <title>Household finances</title>
-  <link rel="stylesheet" href="styles.css?v=0448cc5">
+  <link rel="stylesheet" href="styles.css?v=5672fd63">
 </head>
 <body>
   <header class="topbar">
@@ -316,10 +316,11 @@
             <strong id="savingsChartYears">—</strong>
           </div>
           <div class="savings-chart-legend">
-            <span><i class="current-year-key"></i><b>Latest available year</b></span>
-            <span><i class="previous-year-key"></i><b>Previous year</b></span>
+            <span><i class="current-positive-key"></i><b>Latest year · positive</b></span>
+            <span><i class="previous-positive-key"></i><b>Previous year · positive</b></span>
+            <span><i class="current-negative-key"></i><b>Latest year · negative</b></span>
+            <span><i class="previous-negative-key"></i><b>Previous year · negative</b></span>
             <span><i class="missing-year-key"></i><b>No cycle data</b></span>
-            <span class="muted">Green = positive · Red = negative · darker = latest year</span>
           </div>
           <div id="savingsChart" class="savings-chart"><div class="empty-state">Import salary transactions to build the yearly comparison.</div></div>
           <p id="savingsTrendNote" class="muted small">Each month compares the latest available year with the same salary-cycle month one year earlier.</p>
@@ -396,6 +397,6 @@
       <div class="dialog-actions"><button class="button button-secondary" id="clearOverrideBtn" type="button">Clear override</button><span></span><button class="button button-primary" id="saveOverrideBtn" type="button">Save override</button></div>
     </form>
   </dialog>
-  <script src="app.js?v=cf3eb58c"></script>
+  <script src="app.js?v=9347359b"></script>
 </body>
 </html>
