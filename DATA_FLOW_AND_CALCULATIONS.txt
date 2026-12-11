@@ -1335,9 +1335,8 @@ The chart plots one measure only:
 It shows twelve month positions for the latest available cycle-end year and
 pairs each month with the matching cycle-end month in the previous year.
 Missing or unreliable cycles have no bar; they are not treated as zero.
-Both columns display full euro amounts (rounded to whole euros for chart
-labels). Green bars indicate positive potential savings; red bars indicate
-negative potential savings. The darker shade is the latest available year
+Both columns display full euro amounts including cents. Green bars indicate
+positive potential savings; red bars indicate negative potential savings. The darker shade is the latest available year
 and the lighter shade is the previous year. The in-progress cycle is excluded.
 
 The chart is placed directly below the four selected-cycle headline figures.
