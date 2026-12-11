@@ -761,6 +761,11 @@ A rule can set one or more outputs:
 A blank output leaves the value from earlier classification layers
 unchanged.
 
+For an outgoing transaction classified PROVISIONAL, category, project and
+nature suggestions do not remove its Unclassified spending status. A rule
+must explicitly set Treatment EXPENSE (or another confirmed treatment) to
+move it into the recognised calculation groups.
+
 Rules are evaluated in the order saved. New rules are appended to the
 list, so a later matching rule can overwrite fields set by an earlier
 matching rule. It only overwrites the fields it actually sets. An
