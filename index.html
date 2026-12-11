@@ -296,7 +296,10 @@
         <p id="savingsHistoryStatus" class="muted small">Import salary transactions to identify household salary rounds.</p>
 
         <article class="panel savings-latest-panel">
-          <div class="section-heading"><div><div class="eyebrow">LATEST COMPLETED CYCLE</div><h2 id="savingsLatestCycleTitle">Waiting for salary-cycle data</h2></div></div>
+          <div class="section-heading savings-cycle-heading">
+            <div><div class="eyebrow">COMPLETED SALARY CYCLE</div><h2 id="savingsLatestCycleTitle">Waiting for salary-cycle data</h2></div>
+            <label class="inline-select">Select cycle<select id="savingsCycleSelect"><option value="">No completed cycles</option></select></label>
+          </div>
           <p id="savingsLatestCycleLabel" class="muted small">The cycle starts on the first salary deposit and ends the day before the next household salary round.</p>
           <div class="kpi-grid savings-kpi-grid">
             <article class="kpi-card accent"><span>Potential savings</span><strong id="savingsPotentialKpi">—</strong><small id="savingsPotentialKpiSub">Income less actual spending</small></article>
@@ -304,24 +307,33 @@
             <article class="kpi-card"><span>Actual spending</span><strong id="savingsExpensesKpi">—</strong><small id="savingsExpensesKpiSub">Including incidental and unclassified outflows</small></article>
             <article class="kpi-card"><span>Potential savings rate</span><strong id="savingsRateKpi">—</strong><small id="savingsRateKpiSub">Potential savings as a share of income</small></article>
           </div>
+          <div class="savings-trend-heading">
+            <div><div class="eyebrow">YEAR-ON-YEAR TREND</div><h3>Monthly potential savings</h3></div>
+            <strong id="savingsChartYears">—</strong>
+          </div>
+          <div class="savings-chart-legend">
+            <span><i class="current-year-key"></i><b>Latest available year</b></span>
+            <span><i class="previous-year-key"></i><b>Previous year</b></span>
+            <span class="muted">Green = positive · Red = negative · darker = latest year</span>
+          </div>
+          <div id="savingsChart" class="savings-chart"><div class="empty-state">Import salary transactions to build the yearly comparison.</div></div>
+          <p id="savingsTrendNote" class="muted small">Each month compares the latest available year with the same salary-cycle month one year earlier.</p>
         </article>
 
         <article class="panel savings-history-panel">
-          <div class="section-heading"><div><div class="eyebrow">SPENDING ANALYSIS</div><h2>Where did the money go?</h2></div><span class="muted small">Actual amounts paid in the cycle</span></div>
+          <div class="section-heading savings-cycle-heading">
+            <div><div class="eyebrow">SPENDING ANALYSIS</div><h2>Where did the money go?</h2></div>
+            <label class="inline-select">Select cycle<select id="savingsSpendingCycleSelect"><option value="">No completed cycles</option></select></label>
+          </div>
+          <p class="muted small">Actual amounts paid in the selected cycle, compared with the same month-ending cycle last year.</p>
           <p id="savingsComparisonSummary" class="muted small">Same-cycle comparison will appear when a matching cycle from last year is available.</p>
           <div id="savingsExplanation" class="savings-explanation-grid"><div class="empty-state">Category explanations appear after a completed cycle is available.</div></div>
           <div class="table-wrap">
-            <table class="comparison-table savings-category-table">
-              <thead><tr><th>Expense category</th><th class="num">This cycle</th><th class="num">Same cycle last year</th><th class="num">Difference</th></tr></thead>
+            <table class="comparison-table savings-category-table" id="savingsCategoryTable">
+              <thead><tr id="savingsCategoryHead"></tr></thead>
               <tbody id="savingsCategoryRows"><tr><td colspan="4" class="empty-state">No salary-cycle spending available yet.</td></tr></tbody>
             </table>
           </div>
-        </article>
-
-        <article class="panel savings-history-panel">
-          <div class="section-heading"><div><div class="eyebrow">12-CYCLE TREND</div><h2>Potential savings over time</h2></div></div>
-          <div id="savingsChart" class="savings-chart"><div class="empty-state">Import salary transactions to build the trend.</div></div>
-          <p id="savingsTrendNote" class="muted small">Each bar represents the income less actual spending in one completed household salary cycle.</p>
         </article>
 
         <article class="panel savings-history-panel">
