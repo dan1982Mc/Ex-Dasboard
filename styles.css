@@ -271,7 +271,7 @@
 .savings-explanation-card{display:flex;flex-direction:column;justify-content:center;gap:6px;min-width:0;padding:13px;border:1px solid var(--line);border-radius:10px;background:#fff}
 .savings-explanation-card strong{font-size:12px}
 .savings-explanation-card span{font-size:11px;line-height:1.45;color:var(--muted)}
-.savings-trend-svg{display:block;width:100%;min-width:720px;height:auto;max-height:340px}
+.savings-trend-svg{display:block;width:100%;min-width:0;height:auto;max-height:340px}
 .savings-gridline{stroke:#e8edf3;stroke-width:1}
 .savings-zero-line{stroke:#aeb9c8;stroke-width:1.4}
 .savings-axis-label,.savings-month-label{fill:#78869a;font-size:10px}
@@ -302,7 +302,7 @@
 .savings-chart-legend .current-year-key{background:#16845b}
 .savings-chart-legend .previous-year-key{background:#9acfb2}
 .savings-chart-legend b{font-size:10px;color:var(--ink)}
-.savings-trend-svg{display:block;width:100%;min-width:2050px;height:auto;max-height:none}
+.savings-trend-svg{display:block;width:100%;min-width:0;height:auto;max-height:none}
 .savings-trend-bar.current-year.positive{fill:#16845b}
 .savings-trend-bar.previous-year.positive{fill:#9acfb2}
 .savings-trend-bar.current-year.negative{fill:#bd3f45}
