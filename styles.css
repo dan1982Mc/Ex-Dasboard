@@ -302,7 +302,7 @@
 .savings-chart-legend .current-year-key{background:#16845b}
 .savings-chart-legend .previous-year-key{background:#9acfb2}
 .savings-chart-legend b{font-size:10px;color:var(--ink)}
-.savings-trend-svg{display:block;width:100%;min-width:1800px;height:auto;max-height:none}
+.savings-trend-svg{display:block;width:100%;min-width:2050px;height:auto;max-height:none}
 .savings-trend-bar.current-year.positive{fill:#16845b}
 .savings-trend-bar.previous-year.positive{fill:#9acfb2}
 .savings-trend-bar.current-year.negative{fill:#bd3f45}
