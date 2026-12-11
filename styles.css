@@ -321,8 +321,11 @@
 .savings-trend-panel{margin-bottom:14px;min-width:0}
 .savings-trend-panel .savings-trend-heading{margin:0 0 8px;padding:0;border:0;align-items:flex-end}
 .savings-trend-panel .savings-trend-heading h2{font-size:17px}
-.savings-trend-panel .savings-chart{width:100%;overflow-x:auto;overflow-y:hidden;padding:7px 0 2px}
-.savings-trend-svg{display:block;width:100%;min-width:2050px;height:auto;max-height:none;overflow:visible}
+.savings-trend-panel .savings-chart{width:100%;min-width:0;overflow:hidden;padding:7px 0 2px}
+.savings-trend-svg{display:block;width:100%;min-width:0;max-width:100%;height:auto;max-height:none;overflow:visible}
+.savings-trend-meta{display:flex;align-items:center;gap:14px;min-width:0}
+.savings-chart-toggle{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:11px;white-space:nowrap;cursor:pointer}
+.savings-chart-toggle input{margin:0;accent-color:#16845b}
 .savings-trend-svg .savings-trend-bar.current-year.positive{fill:#16845b!important}
 .savings-trend-svg .savings-trend-bar.previous-year.positive{fill:#9acfb2!important}
 .savings-trend-svg .savings-trend-bar.current-year.negative{fill:#bd3f45!important}
@@ -333,4 +336,4 @@
 .savings-chart-legend .current-negative-key{background:#bd3f45}
 .savings-chart-legend .previous-negative-key{background:#e6a0a3}
 .savings-chart-legend .missing-year-key{background:#e5eaf0;border:1px dashed #aeb8c6}
-@media(max-width:760px){.savings-trend-panel{padding:16px}.savings-trend-panel .savings-trend-heading{align-items:flex-start}}
+@media(max-width:760px){.savings-trend-panel{padding:16px}.savings-trend-panel .savings-trend-heading{align-items:flex-start}.savings-trend-meta{flex-wrap:wrap;gap:8px}}
