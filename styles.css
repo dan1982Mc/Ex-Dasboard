@@ -86,7 +86,7 @@
 /* Household spending model */
 .overview-kpi-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
 .spending-breakdown-panel{margin:-1px 0 15px;padding:17px 20px}
-.spending-group-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:13px}
+.spending-group-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:13px}
 .spending-group-item{padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:#fbfcfe;min-width:0}
 .spending-group-item>span,.spending-group-item>strong,.spending-group-item>small{display:block}
 .spending-group-item>span{font-size:10px;font-weight:700;color:var(--muted)}
