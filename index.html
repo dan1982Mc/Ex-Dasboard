@@ -313,17 +313,20 @@
         <article class="panel savings-history-panel savings-trend-panel">
           <div class="savings-trend-heading">
             <div><div class="eyebrow">YEAR-ON-YEAR TREND</div><h2>Monthly potential savings</h2></div>
-            <strong id="savingsChartYears">—</strong>
+            <div class="savings-trend-meta">
+              <strong id="savingsChartYears">—</strong>
+              <label class="savings-chart-toggle" for="savingsShowPreviousYear"><input id="savingsShowPreviousYear" type="checkbox" checked> Show previous year</label>
+            </div>
           </div>
           <div class="savings-chart-legend">
-            <span><i class="current-positive-key"></i><b>Latest year · positive</b></span>
-            <span><i class="previous-positive-key"></i><b>Previous year · positive</b></span>
-            <span><i class="current-negative-key"></i><b>Latest year · negative</b></span>
-            <span><i class="previous-negative-key"></i><b>Previous year · negative</b></span>
-            <span><i class="missing-year-key"></i><b>No cycle data</b></span>
+            <span id="savingsCurrentPositiveLegend"><i class="current-positive-key"></i><b>Current year · positive</b></span>
+            <span id="savingsPreviousPositiveLegend"><i class="previous-positive-key"></i><b>Previous year · positive</b></span>
+            <span id="savingsCurrentNegativeLegend"><i class="current-negative-key"></i><b>Current year · negative</b></span>
+            <span id="savingsPreviousNegativeLegend"><i class="previous-negative-key"></i><b>Previous year · negative</b></span>
+            <span id="savingsMissingLegend"><i class="missing-year-key"></i><b>No cycle data</b></span>
           </div>
           <div id="savingsChart" class="savings-chart"><div class="empty-state">Import salary transactions to build the yearly comparison.</div></div>
-          <p id="savingsTrendNote" class="muted small">Each month compares the latest available year with the same salary-cycle month one year earlier.</p>
+          <p id="savingsTrendNote" class="muted small">Each month shows the current year, with an optional comparison to the same salary-cycle month in the previous year.</p>
         </article>
 
         <article class="panel savings-history-panel">
