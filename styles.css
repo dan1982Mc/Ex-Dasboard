@@ -261,7 +261,7 @@
 .savings-kpi-grid .kpi-card>strong{font-variant-numeric:tabular-nums}
 .savings-latest-panel{margin-bottom:14px}
 .savings-latest-panel .section-heading{margin-bottom:4px}
-.savings-position-grid{grid-template-columns:repeat(3,minmax(0,1fr));margin:14px 0}
+.savings-position-grid{grid-template-columns:repeat(4,minmax(0,1fr));margin:14px 0}
 .savings-category-table{min-width:760px}
 .savings-category-table th.num,.savings-category-table td.num{text-align:right;font-variant-numeric:tabular-nums}
 .savings-category-table .savings-total-row td{border-top:2px solid var(--line);background:#f8fafc}
@@ -285,8 +285,8 @@
 #savingsLatestCycleLabel{line-height:1.5}
 #savingsPositionNote{line-height:1.5}
 #savingsCurrentCycleNote{margin:12px 0}
-@media(max-width:900px){.savings-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.savings-explanation-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.savings-kpi-grid,.savings-position-grid,.savings-explanation-grid{grid-template-columns:1fr}.savings-latest-panel{padding:15px}.savings-explanation-card{padding:11px}}
+@media(max-width:900px){.savings-kpi-grid,.savings-position-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.savings-explanation-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.savings-kpi-grid,.savings-position-grid,.savings-explanation-grid{grid-template-columns:1fr}.savings-latest-panel{padding:15px}.savings-explanation-card{padding:11px}.savings-chart-comparison{white-space:normal}}
 
 
 /* Savings cycle selectors and current/prior-year paired comparison */
@@ -324,8 +324,15 @@
 .savings-trend-panel .savings-chart{width:100%;min-width:0;overflow:hidden;padding:7px 0 2px}
 .savings-trend-svg{display:block;width:100%;min-width:0;max-width:100%;height:auto;max-height:none;overflow:visible}
 .savings-trend-meta{display:flex;align-items:center;gap:14px;min-width:0}
-.savings-chart-toggle{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:11px;white-space:nowrap;cursor:pointer}
-.savings-chart-toggle input{margin:0;accent-color:#16845b}
+.savings-chart-comparison{display:inline-flex;align-items:center;gap:7px;color:var(--muted);font-size:11px;white-space:nowrap}
+.savings-chart-comparison select{min-width:88px;padding:6px 24px 6px 9px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:inherit;cursor:pointer}
+.savings-reconciliation-card{min-width:0}
+.savings-reconciliation-card>span{line-height:1.35}
+.savings-reconciliation-card>small{line-height:1.4}
+.savings-reconciliation-value{font-variant-numeric:tabular-nums;white-space:nowrap}
+.savings-reconciliation-value.is-positive{color:var(--red)}
+.savings-reconciliation-value.is-negative{color:var(--green)}
+.savings-reconciliation-value.is-neutral{color:var(--muted)}
 .savings-trend-svg .savings-trend-bar.current-year.positive{fill:#16845b!important}
 .savings-trend-svg .savings-trend-bar.previous-year.positive{fill:#9acfb2!important}
 .savings-trend-svg .savings-trend-bar.current-year.negative{fill:#bd3f45!important}
