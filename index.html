@@ -292,28 +292,56 @@
       </section>
 
       <section class="page" id="page-forecast">
-        <div class="page-intro"><div><div class="eyebrow">HISTORICAL SAVINGS · REVOLUT BALANCES</div><h2>What did we actually retain?</h2><p class="muted">Reconstructed from the running Balance values in imported EUR transactions. Pay cycles follow the 26th–25th salary schedule.</p></div></div>
-        <div class="kpi-grid savings-kpi-grid">
-          <article class="kpi-card"><span>Latest cycle · savings potential</span><strong id="savingsPotentialKpi">—</strong><small id="savingsPotentialKpiSub">Income less net expenses</small></article>
-          <article class="kpi-card"><span>Latest cycle · cash retained</span><strong id="savingsCashKpi">—</strong><small id="savingsCashKpiSub">Change in recorded EUR balances</small></article>
-          <article class="kpi-card accent"><span>Latest cycle · cash + invested</span><strong id="savingsCombinedKpi">—</strong><small id="savingsCombinedKpiSub">Cash change plus investment contributions</small></article>
-        </div>
-        <article class="panel savings-history-panel">
-          <div class="section-heading"><div><div class="eyebrow">YEARLY VIEW</div><h2>Monthly savings vs actual retention</h2></div><label class="inline-select">Chart year<select id="savingsYearFilter"><option value="">No years</option></select></label></div>
-          <p class="muted small" id="savingsHistoryStatus">Import transactions with EUR running balances to reconstruct completed salary cycles.</p>
-          <div class="savings-legend"><span><i class="potential"></i>Savings potential</span><span><i class="cash"></i>Cash retained</span><span><i class="cash-invested"></i>Cash + invested contributions</span></div>
-          <div id="savingsChart" class="savings-chart"><div class="empty-state">Import Revolut transactions with EUR Balance values to build the chart.</div></div>
+        <div class="page-intro"><div><div class="eyebrow">HOUSEHOLD SALARY-CYCLE ANALYSIS</div><h2>Savings potential & spending</h2><p class="muted">What could have been saved from the income received during each household salary cycle, and how does spending compare with the same cycle last year?</p></div></div>
+        <p id="savingsHistoryStatus" class="muted small">Import salary transactions to identify household salary rounds.</p>
+
+        <article class="panel savings-latest-panel">
+          <div class="section-heading"><div><div class="eyebrow">LATEST COMPLETED CYCLE</div><h2 id="savingsLatestCycleTitle">Waiting for salary-cycle data</h2></div></div>
+          <p id="savingsLatestCycleLabel" class="muted small">The cycle starts on the first salary deposit and ends the day before the next household salary round.</p>
+          <div class="kpi-grid savings-kpi-grid">
+            <article class="kpi-card accent"><span>Potential savings</span><strong id="savingsPotentialKpi">—</strong><small id="savingsPotentialKpiSub">Income less actual spending</small></article>
+            <article class="kpi-card"><span>Recognised income</span><strong id="savingsIncomeKpi">—</strong><small id="savingsIncomeKpiSub">All recognised income in the cycle</small></article>
+            <article class="kpi-card"><span>Actual spending</span><strong id="savingsExpensesKpi">—</strong><small id="savingsExpensesKpiSub">Including incidental and unclassified outflows</small></article>
+            <article class="kpi-card"><span>Potential savings rate</span><strong id="savingsRateKpi">—</strong><small id="savingsRateKpiSub">Potential savings as a share of income</small></article>
+          </div>
         </article>
+
         <article class="panel savings-history-panel">
-          <div class="section-heading"><div><div class="eyebrow">YEAR-ON-YEAR</div><h2>Annual comparison</h2></div></div>
-          <div class="table-wrap"><table class="comparison-table savings-annual-table"><thead><tr><th>Cycle end year</th><th class="num">Cycles</th><th class="num">Savings potential</th><th class="num">Cash retained</th><th class="num">Investment contributions</th><th class="num">Other movement</th><th class="num">Cash + invested</th></tr></thead><tbody id="savingsYearlyRows"><tr><td colspan="7" class="empty-state">No historical cycles available.</td></tr></tbody></table></div>
+          <div class="section-heading"><div><div class="eyebrow">SPENDING ANALYSIS</div><h2>Where did the money go?</h2></div><span class="muted small">Actual amounts paid in the cycle</span></div>
+          <p id="savingsComparisonSummary" class="muted small">Same-cycle comparison will appear when a matching cycle from last year is available.</p>
+          <div id="savingsExplanation" class="savings-explanation-grid"><div class="empty-state">Category explanations appear after a completed cycle is available.</div></div>
+          <div class="table-wrap">
+            <table class="comparison-table savings-category-table">
+              <thead><tr><th>Expense category</th><th class="num">This cycle</th><th class="num">Same cycle last year</th><th class="num">Difference</th></tr></thead>
+              <tbody id="savingsCategoryRows"><tr><td colspan="4" class="empty-state">No salary-cycle spending available yet.</td></tr></tbody>
+            </table>
+          </div>
         </article>
+
         <article class="panel savings-history-panel">
-          <div class="section-heading"><div><div class="eyebrow">SALARY CYCLE DETAIL</div><h2>26th–25th reconstruction</h2></div></div>
-          <div class="table-wrap"><table class="comparison-table savings-cycle-table"><thead><tr><th>Salary cycle</th><th class="num">Income</th><th class="num">Net expenses</th><th class="num">Savings potential</th><th class="num">Opening → closing balance</th><th class="num">Cash retained</th><th class="num">Investments</th><th class="num">Other movement</th><th class="num">Cash + invested</th><th>Balance coverage</th></tr></thead><tbody id="savingsCycleRows"><tr><td colspan="10" class="empty-state">No salary cycles available yet.</td></tr></tbody></table></div>
-          <div id="savingsHistoryNote" class="note-box">The reconstruction requires completed transaction rows with usable EUR Balance values.</div>
+          <div class="section-heading"><div><div class="eyebrow">12-CYCLE TREND</div><h2>Potential savings over time</h2></div></div>
+          <div id="savingsChart" class="savings-chart"><div class="empty-state">Import salary transactions to build the trend.</div></div>
+          <p id="savingsTrendNote" class="muted small">Each bar represents the income less actual spending in one completed household salary cycle.</p>
         </article>
-        <div class="page-intro savings-forecast-intro"><div><div class="eyebrow">FORWARD-LOOKING ESTIMATE</div><h2>How much could we safely save?</h2><p class="muted">Keep this planning calculator separate from the reconstructed historical figures above.</p></div></div>
+
+        <article class="panel savings-history-panel">
+          <div class="section-heading"><div><div class="eyebrow">ACTUAL FINANCIAL POSITION</div><h2>What was actually in the accounts?</h2></div></div>
+          <p class="muted small">These balance-based figures are separate from potential savings. They describe the recorded EUR cash position, not whether the difference was saved.</p>
+          <div class="kpi-grid savings-position-grid">
+            <article class="kpi-card"><span>Closing cash balance</span><strong id="savingsClosingCashKpi">—</strong><small>Combined tracked EUR balances at cycle end</small></article>
+            <article class="kpi-card"><span>Cash balance change</span><strong id="savingsCashChangeKpi">—</strong><small>Closing balance less opening balance</small></article>
+            <article class="kpi-card"><span>Investment contributions</span><strong id="savingsInvestmentsKpi">—</strong><small>Recognised investment transfers during the cycle</small></article>
+          </div>
+          <p id="savingsPositionNote" class="muted small">Balance snapshots will be shown when available.</p>
+        </article>
+
+        <div class="note-box" id="savingsCurrentCycleNote">The current salary cycle will be identified after salary deposits are imported.</div>
+        <article class="panel savings-method-panel">
+          <div class="section-heading"><div><div class="eyebrow">HOW TO READ THIS PAGE</div><h2>Calculation and data notes</h2></div></div>
+          <div id="savingsHistoryNote" class="savings-method-notes">Salary cycles are based on actual household salary deposit dates.</div>
+        </article>
+
+        <div class="page-intro savings-forecast-intro"><div><div class="eyebrow">OPTIONAL PLANNING TOOL</div><h2>Estimate cash needed until the next payday</h2><p class="muted">This forward-looking estimate is separate from the historical salary-cycle savings analysis above.</p></div></div>
         <div class="forecast-grid">
           <article class="panel"><div class="eyebrow">YOUR INPUTS</div><h2>Cash available now</h2>
             <label class="form-label">Dan's current available balance (€)<input id="balanceDan" type="number" step="0.01" placeholder="Enter current balance"></label>
@@ -322,11 +350,11 @@
             <label class="form-label">Other income arriving before salary (€)<input id="incomeBeforePayday" type="number" min="0" step="0.01" placeholder="0"></label>
             <label class="form-label">Known payments before salary (€)<input id="upcomingPayments" type="number" min="0" step="0.01" placeholder="0"></label>
             <label class="form-label">Minimum cash reserve (€)<input id="cashReserve" type="number" min="0" step="0.01" placeholder="300"></label>
-            <button class="button button-primary" id="saveForecast">Calculate savings potential</button>
+            <button class="button button-primary" id="saveForecast">Update planning estimate</button>
           </article>
-          <article class="panel forecast-result"><div class="eyebrow">ESTIMATED SAFE SAVINGS</div><h2 id="safeSavings">Enter your balances</h2><p id="forecastStatus" class="muted">The forecast will show how much remains after estimated spending, known payments and your minimum reserve.</p>
+          <article class="panel forecast-result"><div class="eyebrow">ESTIMATED CASH ABOVE RESERVE</div><h2 id="safeSavings">Enter your balances</h2><p id="forecastStatus" class="muted">The estimate uses the recent spending rate, known payments and your minimum reserve.</p>
             <div class="forecast-breakdown" id="forecastBreakdown"></div>
-            <div class="note-box">This is a planning estimate, not a bank balance or a guarantee. The spending rate uses the latest 90 days of imported transactions. Update the CSVs and balances before relying on the result.</div>
+            <div class="note-box">This is a planning estimate, not the historical savings-potential measure, a bank balance or a guarantee. Update the imported transactions and balances before relying on the result.</div>
           </article>
         </div>
       </section>
