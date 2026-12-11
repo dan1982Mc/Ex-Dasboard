@@ -1332,21 +1332,24 @@ The chart plots one measure only:
 
   Potential savings = Recognised EUR income - Actual EUR spending.
 
-It shows twelve month positions for the latest available cycle-end year and
-pairs each month with the matching cycle-end month in the previous year.
-Each month reserves two fixed bar positions: latest available year and
-previous year. If a cycle is missing or unreliable, its position shows a
-grey dashed placeholder rather than shifting the other year's bar or
-pretending the missing value is zero. Both positions remain visible for all
-twelve months. Both columns display full euro amounts including cents.
-Green bars indicate positive potential savings; red bars indicate negative
-potential savings. The darker shade is the latest available year
-and the lighter shade is the previous year. The in-progress cycle is excluded.
+It shows twelve month positions for the latest available cycle-end year,
+displayed in the chart as the current year. The previous-year comparison can
+be turned off with the chart's "Show previous year" option. When enabled,
+each month pairs the current-year cycle with the matching cycle-end month
+in the previous year. Missing or unreliable cycles show a grey dashed
+placeholder rather than shifting the other year's bar or treating missing
+data as zero. When the previous year is hidden, only current-year bars and
+current-year missing-data markers are shown, and the chart scale is based
+on current-year values only. Green bars indicate positive potential savings;
+red bars indicate negative potential savings. The darker shade is the
+current year and the lighter shade is the previous year. The in-progress
+cycle is excluded.
 
-The chart is placed directly below the four selected-cycle headline figures.
-It is not a rolling twelve-cycle graph: it compares January to December of
-the latest available year with the corresponding months of the previous
-year.
+The chart fits the available page width without horizontal scrolling.
+Compact euro labels are shown above bars for readability; hovering over a
+bar reveals the exact amount including cents. The chart is not a rolling
+twelve-cycle graph: it compares January to December of the current
+(latest available) year with the corresponding months of the previous year.
 
 11.5 Actual financial position
 
