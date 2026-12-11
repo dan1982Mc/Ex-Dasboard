@@ -1333,17 +1333,16 @@ The chart plots one measure only:
   Potential savings = Recognised EUR income - Actual EUR spending.
 
 It shows twelve month positions for the latest available cycle-end year,
-displayed in the chart as the current year. The previous-year comparison can
-be turned off with the chart's "Show previous year" option. When enabled,
-each month pairs the current-year cycle with the matching cycle-end month
-in the previous year. Missing or unreliable cycles show a grey dashed
-placeholder rather than shifting the other year's bar or treating missing
-data as zero. When the previous year is hidden, only current-year bars and
-current-year missing-data markers are shown, and the chart scale is based
-on current-year values only. Green bars indicate positive potential savings;
-red bars indicate negative potential savings. The darker shade is the
-current year and the lighter shade is the previous year. The in-progress
-cycle is excluded.
+displayed in the chart as the current year. The comparison selector offers
+prior calendar years that each have twelve reliable, completed salary
+cycles. Exactly one prior year can be selected, or "None" to show only the
+current year. Each month pairs the current-year cycle with the matching
+cycle-end month in the selected comparison year. Missing or unreliable
+current-year cycles show a grey dashed placeholder rather than shifting
+the bars or treating missing data as zero. Green bars indicate positive
+potential savings; red bars indicate negative potential savings. The darker
+shade is the current year and the lighter shade is the selected comparison
+year. The in-progress cycle is excluded.
 
 The chart is drawn to the actual available width and does not use
 horizontal scrolling. Compact euro labels appear above bars when there is
@@ -1356,6 +1355,8 @@ the corresponding months of the previous year.
 11.5 Actual financial position
 
 Balance-based information is displayed separately from potential savings.
+The Actual Financial Position section appears directly below the monthly
+potential-savings chart.
 
 Closing cash balance:
   Sum of the latest available EUR Balance snapshot on or before the final
@@ -1379,11 +1380,20 @@ Investment contributions:
   contribution flow, not investment market value, performance, dividends
   or return.
 
+Potential savings not retained:
+  Potential savings - investment contributions - cash balance change.
+  A positive residual means that part of the calculated potential savings
+  is not reflected in increased cash or recognised investment contributions.
+  A negative residual means cash plus recognised investments increased by
+  more than the calculated potential savings. The residual is shown only
+  when complete opening and closing EUR balance snapshots are available.
+
 These balance and investment measures do not change the potential-savings
-calculation. A difference between potential savings and cash balance
-change can arise from investments, other cash movements, unclassified or
-unrecognised flows, or incomplete transaction/balance data. The page does
-not claim that the potential amount was actually retained.
+calculation. The residual is a reconciliation indicator, not proof of
+unnecessary spending: other cash movements, unclassified or unrecognised
+flows, currency exclusions, statement coverage and snapshot timing can
+explain differences. The page does not claim that the potential amount was
+actually retained.
 
 11.6 Data coverage and limitations
 
