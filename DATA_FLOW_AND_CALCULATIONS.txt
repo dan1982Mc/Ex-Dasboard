@@ -1209,186 +1209,185 @@ Started Date, Completed Date and Balance fields needed to reproduce all
 historical balance calculations.
 
 
-11. HISTORICAL SAVINGS RECONSTRUCTION
-------------------------------------
+11. SALARY-CYCLE SAVINGS ANALYSIS
+---------------------------------
 
-The historical section is on the Savings forecast page. It is separate
-from the forward-looking calculator.
+The primary Savings forecast page answers:
 
-11.1 Salary-cycle boundaries
+  How much income was received during the household salary cycle?
+  How much was spent before the next household salary round?
+  What was the hypothetical savings potential?
+  How did spending compare with the same salary cycle one year earlier?
 
-Cycles follow the configured household assumption:
+This is a spending and savings-capacity analysis. Potential savings is not
+a claim that the amount was actually saved or retained in cash.
 
-  Start:  26th of a calendar month.
-  End:    25th of the following calendar month, inclusive.
+11.1 Household salary rounds and cycle boundaries
 
-The cycle is grouped into the year in which it ends. For example:
+A salary event is a completed transaction whose final classification is:
 
-  26 September – 25 October 2026
-  is grouped under year 2026 and month October.
+  Treatment = INCOME
+  Category  = Salary
+  Income amount > 0
 
-The salary payment description is not used to determine the cycle
-boundary. The 26th–25th grouping is a fixed calendar rule.
+The cycle builder groups salary deposit dates that occur within 14 calendar
+days of the first date in a round. This is intended to combine the separate
+Dan and Anca salary dates into one household salary round.
 
-The first generated cycle is based on the earliest imported completed
-transaction for the selected account scope. If the first transaction is
-before the 26th of that month, the first cycle starts on the 26th of the
-previous month. That first cycle may therefore have incomplete imported
-history.
+For each round:
 
-The latest cycle is determined by the latest imported completed
-transaction date, not by today's date. If the latest import is out of
-date, the displayed "in progress" cycle will also be out of date.
+  Start:
+    The earliest salary deposit date in the round.
 
-11.2 Balance streams
+  End:
+    The calendar day immediately before the first salary deposit date in
+    the next round.
 
-Only completed EUR transactions are used for balance snapshots.
+The cycle therefore starts when the first household salary arrives. A
+second salary arriving a few days later belongs to the same cycle. The
+global Account selector changes the account scope and the salary events
+used to build the rounds.
 
-A stream is grouped by:
+The 14-day grouping is a practical date-matching heuristic. It is not a
+payroll integration. Salary dates more than 14 days apart may be treated
+as separate rounds; unusually timed salary payments should be checked
+against the cycle dates displayed by the application.
 
-  Account + Product + EUR
+A cycle is completed when the next salary round is detected. The latest
+round remains in progress until another round arrives and is not included
+in the completed-cycle trend or year-on-year comparison.
 
-Examples can include Dan · Current and Anca · Current. Each stream keeps
-the Balance values from its transactions, sorted by date and transaction
-time.
+Cycles are labelled by the calendar month in which they end. The
+year-on-year comparison matches the cycle to a completed cycle ending in
+the same calendar month one year earlier. The actual salary dates can
+differ between years; each year uses its own detected round boundaries.
 
-For a cycle from the 26th to the 25th:
+The first cycle begins at the first detected salary round. The application
+does not reconstruct spending before that date as a complete salary cycle.
 
-  Opening snapshot:
-    Latest Balance snapshot on or before the 25th immediately before
-    the cycle starts.
+11.2 Potential savings calculation
 
-  Closing snapshot:
-    Latest Balance snapshot on or before the cycle's ending 25th.
-
-The stream snapshots are summed across active EUR account/product
-streams to calculate combined opening and closing balances. The calculation
-assumes each Revolut Balance value is the running balance after that row;
-it does not independently reconcile the CSV against a separate account
-statement closing balance.
-
-11.3 Completeness test
-
-A closed cycle is considered complete only when:
-
-  - The cycle is closed relative to the latest imported completed date.
-  - At least one EUR balance stream is found.
-  - The imported completed transaction history for each account does not
-    start after the cycle start date.
-  - Every active EUR account/product stream has an opening snapshot.
-  - Every active EUR account/product stream has a closing snapshot.
-
-If these conditions are not met, the balance-based fields are not shown
-as actual cash retained. The row identifies the detected missing
-coverage or snapshot.
-
-The first partial import cycle is not included in annual totals. The
-current in-progress cycle displays classified totals to date, but is not
-included in annual comparisons.
-
-Important limitation: the completeness test cannot prove that every
-transaction in a date range has been imported. It checks the earliest
-transaction date per account and whether opening/closing snapshots exist.
-It does not detect every missing file, missing middle period, omitted
-transaction, stale snapshot or unimported statement.
-
-The opening or closing snapshot is simply the latest available snapshot
-on or before the boundary. There is no maximum-age test. A snapshot several
-days before the boundary can therefore be used if no later snapshot is
-present. Check statement date coverage before relying on a cycle's
-balance movement.
-
-The completeness test also does not require every selected account to
-contribute an EUR balance stream. An account with no EUR transaction stream
-(for example, if its imported rows are only in another currency) can be
-absent from the combined EUR balance sum without a separate per-account
-missing-stream warning. Verify that each expected account and Product is
-represented before interpreting a household cash-retained figure.
-
-11.4 Historical savings metrics
-
-For each salary cycle:
+Cycle totals use completed EUR transactions inside the cycle dates.
 
   Income:
-    Sum of all final Treatment INCOME metrics.
+    Sum of all final Treatment INCOME metrics, including Salary and other
+    recognised income.
 
-  Salary:
-    Portion of Income whose final category is Salary.
+  Actual spending:
+    Sum of recognised Expense and Refund metrics plus provisional outgoing
+    transfers. Refunds offset spending; provisional outgoing transfers are
+    included because they are real outgoing cash movements even though
+    their category is not yet known.
 
-  Net expenses:
-    Sum of final Expense and Refund metrics.
+  Potential savings:
+    Income - Actual spending.
 
-  Savings potential:
-    Income - Net recognised Expense and Refund metrics. Provisional
-    Unclassified spending is deliberately excluded until confirmed.
+  Potential savings rate:
+    Potential savings / Income * 100, when income is greater than zero.
 
-  Investments:
-    Sum of the final Investment metric. A normal outgoing investment
-    transfer is shown as a positive contribution.
+Potential savings is hypothetical capacity after the spending observed in
+the cycle. It does not mean that the amount was automatically saved.
 
-  Opening balance:
-    Sum of all qualifying opening EUR balance snapshots.
+Internal transfers are excluded. Recognised investment contributions are
+not treated as consumption and are shown separately in Actual financial
+position. Unrecognised incoming payments remain Needs review and are not
+included in income until classified.
 
-  Closing balance:
-    Sum of all qualifying closing EUR balance snapshots.
+Annual expenses, incidental expenses and project expenses are counted at
+their actual payment dates and amounts in this analysis. They are not
+spread across twelve months. Spending categories use the final transaction
+classification. Provisional outflows appear as Unclassified spending.
 
-  Actual cash retained:
-    Closing balance - Opening balance.
+11.3 Spending analysis and year-on-year comparison
 
-  Other movement:
-    Actual cash retained - (Savings potential - Investments).
+The category table compares actual spending in the selected completed
+salary cycle with the corresponding cycle ending in the same calendar
+month one year earlier.
 
-  Cash + invested:
-    Actual cash retained + Investments.
+For each category:
 
-Savings potential is based on classified transaction flows. It is not a
-bank balance. Actual cash retained is based on running balance snapshots.
-The difference between them can include internal transfers, provisional
-Unclassified spending, unrecognised incoming flows, balance changes not
-represented in the classifications, and
-coverage or import issues. Other movement makes that difference visible;
-it does not identify its cause.
+  Difference = This cycle spending - Same cycle last year spending.
 
-Cash + invested is a contribution-style measure. It adds recognised net
-investment transfers to cash change. It is not the market value of
-investment holdings, does not include investment returns, and does not
-measure net worth.
+A positive difference means more was spent in the current cycle. A
+negative difference means less was spent. Refunds reduce the category's
+net spending amount.
 
-11.5 Annual totals and chart
+The explanation highlights the largest category increase and decrease.
+These are descriptive comparisons, not causal explanations. Classification
+quality and complete statement imports affect the reliability of the
+comparison.
 
-Annual totals are grouped by cycle end year.
+If no matching prior-year cycle is available, the current cycle's category
+amounts are shown without a year-on-year difference.
 
-Savings potential, income and expenses use fully imported closed cycles
-with transaction-history coverage. Balance change, investments, other
-movement and cash + invested use only cycles that also have complete
-opening and closing balance snapshots.
+11.4 Twelve-cycle trend
 
-The annual table shows how many cycles have complete balance coverage.
-The chart places a cycle in the month in which it ends. It plots:
+The chart plots one measure only:
 
-  Savings potential
-  Cash retained
-  Cash + invested contributions
+  Potential savings = Recognised EUR income - Actual EUR spending.
 
-If a cycle has no complete balance snapshots, the savings-potential bar
-can still be displayed but the balance-based bars are omitted.
+It shows up to the last 12 completed cycles with transaction-history start
+coverage. The in-progress cycle is excluded. Negative values mean that
+recognised spending exceeded recognised income in that cycle.
 
-Non-EUR balance streams are excluded. No exchange-rate conversion is
-performed in this reconstruction.
+11.5 Actual financial position
 
-11.6 Account filter
+Balance-based information is displayed separately from potential savings.
 
-The global Account selector applies to historical savings reconstruction.
-With Household selected, the calculator attempts to combine Dan and Anca.
-If either account's imported transaction coverage or balance snapshots
-are incomplete, a household cycle may be marked incomplete even when
-the other account's stream is present.
+Closing cash balance:
+  Sum of the latest available EUR Balance snapshot on or before the final
+  day of the salary cycle, across the selected account's active EUR
+  Account + Revolut Product streams. A combined closing balance is shown
+  only when all expected selected accounts and active EUR streams have a
+  closing snapshot.
 
+Cash balance change:
+  Closing cash balance minus opening cash balance. Opening balances use
+  the latest EUR Balance snapshot on or before the day before the cycle
+  starts. The change is shown only when the opening and closing snapshots
+  are available for the full selected EUR account scope.
 
-12. FORWARD-LOOKING SAFE-SAVINGS CALCULATOR
--------------------------------------------
+Snapshot dates are shown. A closing snapshot more than three days before
+the cycle end is flagged as stale. A stale snapshot may not reflect the
+cash position on the actual final day.
 
-The older manual forecast remains below the historical reconstruction.
+Investment contributions:
+  Sum of the recognised Investment metrics during the cycle. This is a
+  contribution flow, not investment market value, performance, dividends
+  or return.
+
+These balance and investment measures do not change the potential-savings
+calculation. A difference between potential savings and cash balance
+change can arise from investments, other cash movements, unclassified or
+unrecognised flows, or incomplete transaction/balance data. The page does
+not claim that the potential amount was actually retained.
+
+11.6 Data coverage and limitations
+
+The application checks whether imported EUR transaction history for each
+selected account starts on or before the cycle start. Cycles without that
+start coverage are excluded from the trend and are flagged in the cycle
+details.
+
+This test cannot prove that every transaction has been imported. It does
+not detect every missing file, missing middle period, duplicate revision,
+omitted transaction or stale statement export.
+
+The balance streams are grouped by Account + Product + EUR. Non-EUR
+transactions are excluded from this savings analysis because no currency
+conversion is performed. Import EUR statements for all accounts and
+products before relying on combined household figures.
+
+Salary detection is based on the final transaction Treatment and Category.
+If a salary payment is classified differently from INCOME / Salary, it
+will not establish a salary-cycle boundary. Check salary classifications
+and the displayed salary dates if a cycle looks incorrect.
+
+12. OPTIONAL FORWARD-LOOKING PLANNING CALCULATOR
+------------------------------------------------
+
+The optional planning calculator remains separate from the historical
+salary-cycle analysis.
 
 Inputs:
 
@@ -1405,15 +1404,15 @@ is sufficient for the calculation.
 The calculator uses the latest imported completed transaction date as
 the end of its spending history window. It takes completed Expense and
 Refund transactions in the 90 calendar days ending on that date, excludes
-rows whose Nature is incidental, totals their expense metric and divides
-by 90.
+rows whose Nature is incidental, totals the normal household spending
+metric and divides by 90.
 
   Average daily spending = 90-day normal spending / 90
 
   Estimated spending until payday =
       average daily spending * days until next salary
 
-  Estimated safe savings =
+  Estimated cash above reserve =
       current entered balances
       + other income before payday
       - estimated spending until payday
@@ -1424,21 +1423,11 @@ The number of days is calculated from today's date to the manually entered
 next salary date. If the salary date is today or in the past, days are
 clamped to zero.
 
-This is a planning estimate, not a bank balance or guarantee. The
-calculation does not automatically detect next salary, future recurring
-payments, card authorisations or actual account balances.
-
-The spending-rate denominator is always 90 days. The app does not verify
-that the imported data covers the full 90-day window. If the import history
-is shorter, the observed spending can be divided by 90 anyway and the
-daily average can be understated.
-
-The 90-day rate now uses Normal household spending: it excludes Incidental,
-Limited recurring and Project-tagged expenses, and includes Annual costs
-using their monthly allocation. The rate is still based on the latest
-90 calendar days and the import history must cover that full window for a
-reliable daily average.
-
+This is a planning estimate, not the historical savings-potential measure,
+a bank balance or a guarantee. The spending-rate denominator is always
+90 days, and the app does not verify that imported history covers the full
+90-day window. If the import history is shorter, the observed spending
+can be divided by 90 anyway and the daily average can be understated.
 
 13. SETTINGS, BACKUP, RESTORE AND DELETION
 -----------------------------------------
@@ -1510,9 +1499,9 @@ repository contains the application source and this documentation only.
 
 7. Incidental effect
    Marking Nature incidental does not remove an expense from overview,
-   comparison or merchant totals. Its implemented financial effect is to
-   suppress the candidate and exclude it from the forecast's recent
-   normal-spending rate.
+   comparison, merchant totals or the salary-cycle savings analysis. Its
+   implemented financial effect in the optional planning calculator is to
+   suppress the candidate and exclude it from the recent normal-spending rate.
 
 8. Project scope
    Project totals currently cover all imported completed history, not
@@ -1530,9 +1519,10 @@ repository contains the application source and this documentation only.
 
 11. Internal transfers
     Known phrases are excluded from normal cash-flow metrics. Unknown
-    outgoing transfers are counted provisionally in Actual spending only;
-    unknown incoming transfers remain in Needs review. Provisional outflows
-    can make savings potential differ substantially from actual cash movement.
+    outgoing transfers are counted provisionally in Actual spending and
+    in the salary-cycle savings analysis; unknown incoming transfers remain
+    in Needs review. Provisional outgoing amounts are included in actual
+    spending but remain visibly unclassified.
 
 12. Duplicate revisions
     De-duplication is based on a fingerprint of all imported source fields.
