@@ -254,3 +254,36 @@
 .rule-preview-scroll{max-height:170px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding-right:5px}
 .rule-preview-virtual{position:relative;min-width:0}
 .rule-preview-virtual .rule-preview-row{position:absolute;left:0;right:0;height:34px;padding:0;min-width:0}
+
+
+/* Salary-cycle savings analysis */
+.savings-kpi-grid{grid-template-columns:repeat(4,minmax(0,1fr));margin:12px 0 0}
+.savings-kpi-grid .kpi-card>strong{font-variant-numeric:tabular-nums}
+.savings-latest-panel{margin-bottom:14px}
+.savings-latest-panel .section-heading{margin-bottom:4px}
+.savings-position-grid{grid-template-columns:repeat(3,minmax(0,1fr));margin:14px 0}
+.savings-category-table{min-width:760px}
+.savings-category-table th.num,.savings-category-table td.num{text-align:right;font-variant-numeric:tabular-nums}
+.savings-category-table .savings-total-row td{border-top:2px solid var(--line);background:#f8fafc}
+.savings-category-table .spending-increase{color:#a65a25;font-weight:700}
+.savings-category-table .spending-decrease{color:#16845b;font-weight:700}
+.savings-explanation-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 16px}
+.savings-explanation-card{display:flex;flex-direction:column;justify-content:center;gap:6px;min-width:0;padding:13px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.savings-explanation-card strong{font-size:12px}
+.savings-explanation-card span{font-size:11px;line-height:1.45;color:var(--muted)}
+.savings-trend-svg{display:block;width:100%;min-width:720px;height:auto;max-height:340px}
+.savings-gridline{stroke:#e8edf3;stroke-width:1}
+.savings-zero-line{stroke:#aeb9c8;stroke-width:1.4}
+.savings-axis-label,.savings-month-label{fill:#78869a;font-size:10px}
+.savings-value-label{fill:#52627a;font-size:10px;font-weight:700}
+.savings-trend-bar.savings-positive{fill:#3267d8}
+.savings-trend-bar.savings-negative{fill:#bf7651}
+.savings-method-panel{margin-top:14px}
+.savings-method-notes p{margin:8px 0;color:var(--muted);font-size:11px;line-height:1.55}
+.savings-method-notes p:last-child{margin-bottom:0}
+#savingsHistoryStatus{margin:0 0 12px}
+#savingsLatestCycleLabel{line-height:1.5}
+#savingsPositionNote{line-height:1.5}
+#savingsCurrentCycleNote{margin:12px 0}
+@media(max-width:900px){.savings-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.savings-explanation-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.savings-kpi-grid,.savings-position-grid,.savings-explanation-grid{grid-template-columns:1fr}.savings-latest-panel{padding:15px}.savings-explanation-card{padding:11px}}
