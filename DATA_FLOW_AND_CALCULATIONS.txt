@@ -1110,10 +1110,12 @@ transaction's original category.
 
 Actual spending comparisons use real transaction dates and include all
 Expense, Refund and Provisional outflow rows. Provisional outflows appear
-in their own Unclassified spending row. Project-tagged, Incidental and
-Limited recurring transactions are grouped into one Incidental & Projects
-row; other rows retain their original category. This reporting group does not rewrite
-transaction categories or project labels.
+in their own Unclassified spending row. Every classified expense retains its
+original transaction category, including project-tagged, Incidental and
+Limited recurring transactions. Project labels remain available in the
+Projects view and do not replace categories in Comparisons.
+The Overview's Actual Spending Breakdown still consolidates those expenses
+into the Incidental & Projects group.
 
 The Overview also shows an Actual spending split into Regular, Fixed,
 Incidental & Projects and Unclassified spending cash payments for the
